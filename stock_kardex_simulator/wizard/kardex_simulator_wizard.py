@@ -53,7 +53,7 @@ class KardexSimulatorWizard(models.TransientModel):
     @api.depends("picking_id", "simulation_allowed")
     def _compute_show_buttons(self):
         for rec in self:
-            rec.show_simulate_button = rec.simulation_allowed and not rec.picking_id.simulated 
+            rec.show_simulate_button = rec.simulation_allowed and not rec.picking_id.simulated
             rec.show_sync_button = rec.simulation_allowed and not rec.picking_id.kardex_sync
 
     @api.model
@@ -181,7 +181,8 @@ class KardexSimulatorWizard(models.TransientModel):
         if tracking == "serial":
             if self.scenario == "lotchange":
                 return [
-                    {**row, "Seriennummer": f"{line.lot_name}-{number}", "Menge": 1.0} for number in range(1, int(qty) + 1)
+                    {**row, "Seriennummer": f"{line.lot_name}-{number}", "Menge": 1.0}
+                    for number in range(1, int(qty) + 1)
                 ]
             else:
                 row["Seriennummer"] = line.lot_name
@@ -208,7 +209,7 @@ class KardexSimulatorWizard(models.TransientModel):
             rows += self._journal_rows(line, order)
         if not rows:
             raise UserError(_("Nothing to report: the answer quantity is 0."))
-        if self.scenario in ["complete","lotchange"]:
+        if self.scenario in ["complete", "lotchange"]:
             rows[-1]["Komplett"] = 2
 
         placeholder = self._sql_placeholder()
@@ -267,4 +268,4 @@ class KardexSimulatorWizardLine(models.TransientModel):
 
     def _default_answer_qty(self, scenario, open_qty=None):
         open_qty = self.open_qty if open_qty is None else open_qty
-        return open_qty if scenario in ["complete","lotchange"] else float(int(open_qty / 2)) or open_qty
+        return open_qty if scenario in ["complete", "lotchange"] else float(int(open_qty / 2)) or open_qty

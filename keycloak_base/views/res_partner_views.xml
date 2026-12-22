@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.keycloak_base</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="inside">
+                <group string="Keycloak" name="keycloak">
+                    <field name="keycloak_id" readonly="1" />
+                    <field
+                        name="keycloak_sync_firstname"
+                        readonly="1"
+                        invisible="not keycloak_sync_firstname"
+                    />
+                    <field
+                        name="keycloak_sync_email"
+                        readonly="1"
+                        invisible="not keycloak_sync_email"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

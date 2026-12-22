@@ -1,4 +1,4 @@
-from odoo import _, models, fields
+from odoo import _, fields, models
 
 
 class StockPicking(models.Model):
@@ -16,5 +16,3 @@ class StockPicking(models.Model):
             "target": "new",
             "context": {"default_picking_id": self.id},
         }
-
-

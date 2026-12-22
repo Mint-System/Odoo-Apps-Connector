@@ -6,13 +6,31 @@
         <field name="arch" type="xml">
             <form string="Kardex Simulator">
                 <field name="simulation_allowed" invisible="1" />
-                <div class="alert alert-warning" role="alert" invisible="simulation_allowed">
-                    The active SDB connection <field name="connection_id" readonly="1" nolabel="1" class="oe_inline" />
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="simulation_allowed"
+                >
+                    The active SDB connection <field
+                    name="connection_id"
+                    readonly="1"
+                    nolabel="1"
+                    class="oe_inline"
+                />
                     does not allow simulation. You can still look at the SDB rows.
                 </div>
-                <div class="alert alert-info" role="alert" invisible="not simulation_allowed">
+                <div
+                    class="alert alert-info"
+                    role="alert"
+                    invisible="not simulation_allowed"
+                >
                     Simulation writes fake Kardex answers into the test SDB
-                    <field name="connection_id" readonly="1" nolabel="1" class="oe_inline" />.
+                    <field
+                    name="connection_id"
+                    readonly="1"
+                    nolabel="1"
+                    class="oe_inline"
+                />.
                 </div>
                 <group>
                     <field name="picking_id" />
@@ -21,7 +39,11 @@
                 </group>
                 <field name="line_ids">
                     <list editable="bottom" create="false" delete="false">
-                        <field name="move_line_id" column_invisible="1" force_save="1" />
+                        <field
+                            name="move_line_id"
+                            column_invisible="1"
+                            force_save="1"
+                        />
                         <field name="product_id" />
                         <field name="kardex_running_id" force_save="1" />
                         <field name="ordered_qty" force_save="1" />
@@ -39,8 +61,17 @@
                         class="btn-primary"
                         invisible="not show_simulate_button"
                     />
-                    <button name="action_sync_now" type="object" string="Sync Now" invisible="not show_sync_button"/>
-                    <button name="action_read_sdb" type="object" string="Show SDB Rows" />
+                    <button
+                        name="action_sync_now"
+                        type="object"
+                        string="Sync Now"
+                        invisible="not show_sync_button"
+                    />
+                    <button
+                        name="action_read_sdb"
+                        type="object"
+                        string="Show SDB Rows"
+                    />
                     <button special="cancel" string="Close" />
                 </footer>
             </form>
