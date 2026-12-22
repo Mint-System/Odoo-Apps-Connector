@@ -193,22 +193,6 @@ class KeycloakClient(models.AbstractModel):
         self.write_user(partner.keycloak_id, payload)
         return True
 
-    def sync_pending(self):
-        """
-        Queue a push for every contact with pending changes.
-        """
-        if self._param("keycloak_sync.enabled", "False") != "True":
-            return 0
-
-        partners = (
-            self.env["res.partner"]
-            .sudo()
-            .search(["|", ("keycloak_sync_firstname", "=", True), ("keycloak_sync_email", "=", True)])
-        )
-        for partner in partners:
-            partner.with_delay(description="Keycloak: push %s" % partner.display_name).keycloak_sync_push()
-        return len(partners)
-
     def find_partner(self, user_id, login=None):
         """
         Return the contact of a Keycloak user, linked by subject or login.

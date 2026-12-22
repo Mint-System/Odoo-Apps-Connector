@@ -8,16 +8,9 @@
             <xpath expr="//page[@name='internal_notes']" position="inside">
                 <group string="Keycloak" name="keycloak">
                     <field name="keycloak_id" readonly="1" />
-                    <field
-                        name="keycloak_sync_firstname"
-                        readonly="1"
-                        invisible="not keycloak_sync_firstname"
-                    />
-                    <field
-                        name="keycloak_sync_email"
-                        readonly="1"
-                        invisible="not keycloak_sync_email"
-                    />
+                    <field name="keycloak_sync_firstname" readonly="1" />
+                    <field name="keycloak_sync_email" readonly="1" />
+                    <field name="keycloak_sync_pushed_at" readonly="1" />
                 </group>
             </xpath>
         </field>

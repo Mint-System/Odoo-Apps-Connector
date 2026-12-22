@@ -16,14 +16,11 @@
         "server_environment_ir_config_parameter",
     ],
     "data": [
-        "data/ir_cron.xml",
         "security/security.xml",
         "security/ir.model.access.csv",
         "views/res_config_settings_view.xml",
         "views/res_partner_views.xml",
     ],
-    # Loaded server-wide, the webhook runs before a database session exists.
-    "server_wide": True,
     "installable": True,
     "application": False,
     "auto_install": False,
