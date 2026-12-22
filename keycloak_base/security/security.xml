@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<odoo>
-    <record id="module_category_keycloak" model="ir.module.category">
-        <field name="name">Keycloak</field>
-        <field name="sequence">50</field>
-    </record>
-</odoo>

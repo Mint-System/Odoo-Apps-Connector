@@ -4,13 +4,27 @@ from odoo import api, fields, models
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
-    # Subject of the Keycloak user, written by the setup and read by the sync.
-    keycloak_id = fields.Char("Keycloak User ID", index=True, copy=False)
-    # Set by an incoming webhook, cleared when the change is pushed back.
-    keycloak_sync_firstname = fields.Boolean("Keycloak Sync Name", copy=False)
-    keycloak_sync_email = fields.Boolean("Keycloak Sync Email", copy=False)
-    # When Odoo last pushed, so an older webhook cannot undo a newer local edit.
-    keycloak_sync_pushed_at = fields.Datetime("Keycloak Pushed At", copy=False)
+    keycloak_id = fields.Char(
+        "Keycloak User ID",
+        index=True,
+        copy=False,
+        help="Subject of the Keycloak user, written by the setup and read by the sync.",
+    )
+    keycloak_sync_firstname = fields.Boolean(
+        "Keycloak Sync Name",
+        copy=False,
+        help="Set by an incoming webhook, cleared when the change is pushed back.",
+    )
+    keycloak_sync_email = fields.Boolean(
+        "Keycloak Sync Email",
+        copy=False,
+        help="Set by an incoming webhook, cleared when the change is pushed back.",
+    )
+    keycloak_sync_pushed_at = fields.Datetime(
+        "Keycloak Pushed At",
+        copy=False,
+        help="When Odoo last pushed, so an older webhook cannot undo a newer local edit.",
+    )
 
     @api.model_create_multi
     def create(self, vals_list):

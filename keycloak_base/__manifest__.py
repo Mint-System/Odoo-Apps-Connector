@@ -9,14 +9,12 @@
     "version": "18.0.1.0.0",
     "license": "AGPL-3",
     "depends": [
-        "base_setup",
         "contacts",
         "partner_firstname",
         "queue_job",
         "server_environment_ir_config_parameter",
     ],
     "data": [
-        "security/security.xml",
         "security/ir.model.access.csv",
         "views/res_config_settings_view.xml",
         "views/res_partner_views.xml",
