@@ -391,9 +391,10 @@ written to the linked contact.</p>
 <p>Link a contact to a Keycloak user by writing the user id (subject) to
 the field <tt class="docutils literal">Keycloak User ID</tt>, or by setting the OAuth user id of the
 Odoo user.</p>
-<p>The cron “Keycloak: Push contact changes” pushes the pending changes
-every minute. The webhook route expects the header <tt class="docutils literal">Authorization</tt>
-with the shared key and accepts the request from the Keycloak host only.</p>
+<p>A change of the name or the email flags the contact and queues a job
+that pushes it to Keycloak right away. The webhook route expects the
+header <tt class="docutils literal">Authorization</tt> with the shared key and accepts the request
+from the Keycloak host only.</p>
 <p>The configuration lives in Odoo, in the Keycloak settings of the General
 Settings page or as <tt class="docutils literal">keycloak_sync.*</tt> system parameters. The client
 secret and the webhook key are read from the server environment with

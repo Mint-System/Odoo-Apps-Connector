@@ -40,9 +40,10 @@ Link a contact to a Keycloak user by writing the user id (subject) to
 the field ``Keycloak User ID``, or by setting the OAuth user id of the
 Odoo user.
 
-The cron "Keycloak: Push contact changes" pushes the pending changes
-every minute. The webhook route expects the header ``Authorization``
-with the shared key and accepts the request from the Keycloak host only.
+A change of the name or the email flags the contact and queues a job
+that pushes it to Keycloak right away. The webhook route expects the
+header ``Authorization`` with the shared key and accepts the request
+from the Keycloak host only.
 
 The configuration lives in Odoo, in the Keycloak settings of the General
 Settings page or as ``keycloak_sync.*`` system parameters. The client
